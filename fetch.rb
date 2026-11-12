@@ -105,6 +105,7 @@ def parse_feed(xml, source_name, feed_url, cutoff:)
   return [] unless feed
 
   source_url = feed_site_url(feed)
+  source_url = URI.join(feed_url, source_url).to_s unless source_url.empty?
   items = []
 
   feed.items.each do |item|
